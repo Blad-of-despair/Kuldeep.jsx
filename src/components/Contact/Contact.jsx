@@ -7,6 +7,10 @@ import styles from './Contact.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Telegram bot credentials (from .env — see file for setup steps)
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN || '';
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID || '';
+
 const Contact = () => {
   const contactRef = useRef(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -42,14 +46,40 @@ const Contact = () => {
     e.preventDefault();
     setStatus('sending');
 
-    try {
-      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+    // Form backend not configured yet
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+      setStatus('unconfigured');
+      setTimeout(() => setStatus(''), 6000);
+      return;
+    }
 
-      if (response.ok) {
+    try {
+      const message = [
+        '📨 New Contact Message',
+        '',
+        `👤 Name: ${formData.name}`,
+        `📧 Email: ${formData.email}`,
+        '',
+        '💬 Message:',
+        formData.message,
+      ].join('\n');
+
+      const response = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      // Telegram returns 200 even on errors — check data.ok
+      if (response.ok && data.ok) {
         setStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
@@ -162,6 +192,11 @@ const Contact = () => {
             )}
             {status === 'error' && (
               <p className={styles.statusError}>Failed to send. Please try again.</p>
+            )}
+            {status === 'unconfigured' && (
+              <p className={styles.statusUnconfigured}>
+                Contact form isn't configured yet — add your Telegram bot token and chat ID to .env
+              </p>
             )}
           </form>
         </div>

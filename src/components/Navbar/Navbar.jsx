@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import { HiSun, HiMoon, HiMenu, HiX, HiColorSwatch } from 'react-icons/hi';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -43,6 +43,45 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close mobile menu on back button
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    window.history.pushState({ mobileMenu: true }, '');
+
+    const handlePopState = () => {
+      closeMobileMenu();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [mobileMenuOpen, closeMobileMenu]);
+
+  const toggleMobileMenu = () => {
+    if (mobileMenuOpen) {
+      // If closing, pop the history state
+      if (window.history.state?.mobileMenu) {
+        window.history.back();
+      } else {
+        setMobileMenuOpen(false);
+      }
+    } else {
+      setMobileMenuOpen(true);
+    }
+  };
+
+  const handleMobileLinkClick = () => {
+    if (window.history.state?.mobileMenu) {
+      window.history.back();
+    } else {
+      setMobileMenuOpen(false);
+    }
+  };
 
   const navItems = [
     { label: 'Home', href: '#home' },
@@ -99,34 +138,44 @@ const Navbar = () => {
 
           <button
             className={styles.hamburger}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={toggleMobileMenu}
             aria-label="Toggle Mobile Menu"
           >
             {mobileMenuOpen ? <HiX /> : <HiMenu />}
           </button>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Menu Overlay + Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
-              className={styles.mobileMenu}
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.3 }}
-            >
-              {navItems.map(item => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={styles.mobileNavLink}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </motion.div>
+            <>
+              <motion.div
+                className={styles.mobileOverlay}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                onClick={handleMobileLinkClick}
+              />
+              <motion.div
+                className={styles.mobileMenu}
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'tween', duration: 0.3 }}
+              >
+                {navItems.map(item => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className={styles.mobileNavLink}
+                    onClick={handleMobileLinkClick}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </div>

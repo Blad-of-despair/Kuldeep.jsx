@@ -1,0 +1,35 @@
+[33mcommit 69f08092177f93e5af67a5d43fb3a8c7ed79f32b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Kuldeep maurya <km787004@gmail.com>
+Date:   Fri Nov 6 12:38:16 2026 +0530
+
+    feat: implement liquid glass navbar effect
+    
+    - Rounded glass navbar with backdrop-blur and specular highlights
+    - Glass bubble animation on nav link hover
+    - Active state with enhanced gradient glass
+    - Light mode support with appropriate transparency
+    - Liquid glass effect for theme toggle
+
+[33mcommit 2e3b63c5d8f0baf1f8aacbf70c95705117b0349b[m
+Author: Kuldeep maurya <km787004@gmail.com>
+Date:   Tue Nov 3 23:46:32 2026 +0530
+
+    Add comprehensive work summary documenting all features and fixes
+
+[33mcommit 933bf007ddfa4dfbd3d9019ac8a300da625576d0[m
+Author: Kuldeep maurya <km787004@gmail.com>
+Date:   Tue Nov 3 23:38:56 2026 +0530
+
+    Update contact email and add class 12th education details
+
+[33mcommit 551d234a237b1fdab0af43489fe4f727512f3bba[m
+Author: Kuldeep maurya <km787004@gmail.com>
+Date:   Tue Nov 3 23:29:46 2026 +0530
+
+    Add smooth carousel animations: center card fades left, right card fades in with blur effect
+
+[33mcommit e01b9284a1c41a7791bb211c072a77139d2c4fdf[m
+Author: Kuldeep maurya <km787004@gmail.com>
+Date:   Tue Nov 3 23:25:47 2026 +0530
+
+    Add README.md and implement blurred preview peek cards in project carousel

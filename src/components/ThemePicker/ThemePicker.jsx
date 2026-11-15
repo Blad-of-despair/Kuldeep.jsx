@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { HiX, HiColorSwatch } from 'react-icons/hi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme, themePresets } from '../../context/ThemeContext';
@@ -13,6 +14,32 @@ const ThemePicker = ({ isOpen, onClose }) => {
       '--accent-secondary': '#8b5cf6',
     }
   );
+
+  // Lock body scroll when open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
+
+  // Close on browser back button
+  useEffect(() => {
+    if (!isOpen) return;
+
+    window.history.pushState({ themePicker: true }, '');
+
+    const handlePopState = () => {
+      onClose();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [isOpen, onClose]);
 
   const handlePresetClick = (presetKey) => {
     changeTheme(presetKey);
@@ -29,7 +56,15 @@ const ThemePicker = ({ isOpen, onClose }) => {
     setShowColorPicker(false);
   };
 
-  return (
+  const handleClose = () => {
+    if (window.history.state?.themePicker) {
+      window.history.back();
+    } else {
+      onClose();
+    }
+  };
+
+  const pickerContent = (
     <AnimatePresence>
       {isOpen && (
         <>
@@ -38,18 +73,18 @@ const ThemePicker = ({ isOpen, onClose }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={handleClose}
           />
           <motion.div
             className={styles.picker}
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ type: 'spring', damping: 24, stiffness: 300 }}
           >
             <div className={styles.header}>
               <h2 className={styles.title}>Theme Customization</h2>
-              <button onClick={onClose} className={styles.closeBtn} aria-label="Close">
+              <button onClick={handleClose} className={styles.closeBtn} aria-label="Close">
                 <HiX />
               </button>
             </div>
@@ -183,6 +218,9 @@ const ThemePicker = ({ isOpen, onClose }) => {
       )}
     </AnimatePresence>
   );
+
+  // Portal to document.body so no ancestor transform/overflow/filter clips it
+  return createPortal(pickerContent, document.body);
 };
 
 export default ThemePicker;

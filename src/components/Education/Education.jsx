@@ -79,7 +79,7 @@ const Education = () => {
             <div className={styles.itemContent}>
               <span className={styles.badge}>Professional Certification</span>
               <h3 className={styles.itemTitle}>Java Full Stack Development</h3>
-              <p className={styles.institution}>Infosys Springboard</p>
+              <p className={styles.institution}>Barronz Learning Academy</p>
               <p className={styles.description}>
                 Comprehensive training in Java backend development, Spring Framework, and full-stack architecture.
               </p>
