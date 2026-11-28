@@ -23,34 +23,4 @@ A modern, responsive personal portfolio built with **React**, **Vite**, **Framer
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (v16+ recommended)
-- npm or yarn
-
-### Installation & Run
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Blad-of-despair/Kuldeep.jsx.git
-   cd Kuldeep.jsx
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+\
