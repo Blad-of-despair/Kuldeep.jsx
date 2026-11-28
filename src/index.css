@@ -100,14 +100,16 @@ button {
   padding: 0 2rem;
 }
 
-section {
+main > section {
   padding: 7rem 0;
   position: relative;
+  scroll-margin-top: 100px;
 }
 
 @media (max-width: 768px) {
-  section {
+  main > section {
     padding: 4.5rem 0;
+    scroll-margin-top: 84px;
   }
   .container {
     padding: 0 1.25rem;

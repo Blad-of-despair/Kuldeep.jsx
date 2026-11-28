@@ -29,7 +29,7 @@ const Contact = () => {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: contactRef.current,
-            start: 'top 80%',
+            start: 'top 95%',
           },
         }
       );
@@ -131,10 +131,22 @@ const Contact = () => {
             </div>
 
             <div className={`${styles.socialLinks} contact-anim`}>
-              <a href="https://github.com/Blad-of-despair" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+              <a
+                href="https://github.com/Blad-of-despair"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialIcon}
+                aria-label="GitHub"
+              >
                 <FaGithub />
               </a>
-              <a href="https://linkedin.com/in/kuldeep-maurya" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+              <a
+                href="https://www.linkedin.com/in/kuldeep-maurya-38030b2aa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialIcon}
+                aria-label="LinkedIn"
+              >
                 <FaLinkedin />
               </a>
             </div>

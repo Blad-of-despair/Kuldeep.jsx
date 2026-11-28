@@ -134,17 +134,21 @@ export const themePresets = {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('portfolio_theme');
-    return savedTheme || 'dark';
+    return savedTheme && (savedTheme === 'custom' || themePresets[savedTheme]) ? savedTheme : 'dark';
   });
 
   const [customColors, setCustomColors] = useState(() => {
-    const saved = localStorage.getItem('portfolio_custom_colors');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('portfolio_custom_colors');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
 
   useEffect(() => {
     localStorage.setItem('portfolio_theme', theme);
-    const colors = customColors || themePresets[theme];
+    const colors = customColors || themePresets[theme] || themePresets.dark;
 
     // Apply CSS variables
     Object.entries(colors).forEach(([key, value]) => {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { HiSun, HiMoon, HiMenu, HiX, HiColorSwatch } from 'react-icons/hi';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -145,39 +146,42 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Menu Overlay + Drawer */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <>
-              <motion.div
-                className={styles.mobileOverlay}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                onClick={handleMobileLinkClick}
-              />
-              <motion.div
-                className={styles.mobileMenu}
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'tween', duration: 0.3 }}
-              >
-                {navItems.map(item => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className={styles.mobileNavLink}
-                    onClick={handleMobileLinkClick}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
+        {/* Mobile Menu Overlay + Drawer (portaled so navbar transform/backdrop-filter doesn't trap fixed positioning) */}
+        {createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <>
+                <motion.div
+                  className={styles.mobileOverlay}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={handleMobileLinkClick}
+                />
+                <motion.div
+                  className={styles.mobileMenu}
+                  initial={{ x: '100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '100%' }}
+                  transition={{ type: 'tween', duration: 0.3 }}
+                >
+                  {navItems.map(item => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className={styles.mobileNavLink}
+                      onClick={handleMobileLinkClick}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
       </div>
 
       <ThemePicker isOpen={themePickerOpen} onClose={() => setThemePickerOpen(false)} />

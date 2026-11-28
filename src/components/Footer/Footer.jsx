@@ -26,7 +26,7 @@ const Footer = () => {
             <FaLinkedin />
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/Blad-of-despair"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"

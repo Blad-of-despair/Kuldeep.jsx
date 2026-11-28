@@ -18,6 +18,32 @@ const MAX_PROJECTS = 5;
 // Known non-project repos to skip
 const EXCLUDE_NAMES = new Set(['Blad-of-despair', 'Hello-world', 'domian_expanded']);
 
+// Curated display titles & descriptions for repos whose GitHub metadata is blank or placeholder
+const CURATED_REPO_INFO = {
+  'focus-guard': {
+    title: 'Focus Guard',
+    description: 'Android digital wellness and commitment lock app built with Kotlin and Jetpack Compose to curb phone addiction.',
+  },
+  'job-api-serber': {
+    title: 'Job API Server',
+    description: 'RESTful API server for tracking job applications built with Node.js, Express.js, and MongoDB.',
+  },
+  'focus_space': {
+    title: 'Focus Space',
+    description: 'Distraction-free productivity workspace built with TypeScript for structured deep-focus sessions.',
+  },
+  'pixellog': {
+    title: 'PixelLog',
+    description: 'Clean visual logging and journaling web app crafted with modern CSS and responsive layouts.',
+  },
+  'ai-story-generator': {
+    title: 'AI Story Generator',
+    description: 'Interactive React and Vite web application for generating creative AI-powered stories.',
+  },
+};
+
+const PLACEHOLDER_DESCS = new Set(['', 'working link', 'here is the link']);
+
 // Local fallback if the GitHub API is unreachable
 const toFallbackCard = (p) => ({
   id: p.id,
@@ -39,20 +65,26 @@ const prettifyName = (name) =>
     .replace(/[-_]+/g, ' ')
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
-const transformRepo = (repo) => ({
-  id: String(repo.id),
-  title: prettifyName(repo.name),
-  description: repo.description || 'No description provided yet.',
-  language: repo.language || '—',
-  stars: repo.stargazers_count || 0,
-  updatedAt: repo.pushed_at ? repo.pushed_at.slice(0, 10) : null,
-  url: repo.html_url,
-});
+const transformRepo = (repo) => {
+  const curated = CURATED_REPO_INFO[repo.name.toLowerCase()];
+  const rawDesc = (repo.description || '').trim();
+  const useCuratedDesc = PLACEHOLDER_DESCS.has(rawDesc.toLowerCase()) && curated?.description;
+
+  return {
+    id: String(repo.id),
+    title: curated?.title || prettifyName(repo.name),
+    description: useCuratedDesc ? curated.description : (rawDesc || 'No description provided yet.'),
+    language: repo.language || '—',
+    stars: repo.stargazers_count || 0,
+    updatedAt: repo.pushed_at ? repo.pushed_at.slice(0, 10) : null,
+    url: repo.html_url,
+  };
+};
 
 const pickTopProjects = (repos) =>
   repos
     .filter((r) => !r.fork && !EXCLUDE_NAMES.has(r.name))
-    .sort((a, b) => b.stargazers_count - a.stargazers_count || b.pushed_at.localeCompare(a.pushed_at))
+    .sort((a, b) => b.stargazers_count - a.stargazers_count || (b.pushed_at || '').localeCompare(a.pushed_at || ''))
     .slice(0, MAX_PROJECTS)
     .map(transformRepo);
 
@@ -113,7 +145,7 @@ const Projects = () => {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: projectsRef.current,
-            start: 'top 80%',
+            start: 'top 95%',
           },
         }
       );
@@ -188,21 +220,23 @@ const Projects = () => {
 
               {/* Left blurred preview card */}
               {prevProject && (
-                <motion.div
+                <motion.button
+                  type="button"
                   key={`prev-${prevProject.id}`}
-                  className={`${styles.cardPreview} ${styles.cardLeft}`}
+                  className={styles.cardPreview}
                   onClick={() => goTo(index - 1, -1)}
                   initial={{ opacity: 0, x: -40, scale: 0.85 }}
                   animate={{ opacity: 0.45, x: 0, scale: 0.92 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   title={`Previous: ${prevProject.title}`}
+                  aria-label={`Previous project: ${prevProject.title}`}
                 >
                   <div className={styles.previewTop}>
                     <span className={styles.cardIndex}>{String(prevIndex + 1).padStart(2, '0')}</span>
                   </div>
                   <h4 className={styles.previewTitle}>{prevProject.title}</h4>
                   <p className={styles.previewDesc}>{prevProject.description}</p>
-                </motion.div>
+                </motion.button>
               )}
 
               <AnimatePresence mode="popLayout" custom={direction} initial={false}>
@@ -261,21 +295,23 @@ const Projects = () => {
 
               {/* Right blurred preview card */}
               {nextProject && (
-                <motion.div
+                <motion.button
+                  type="button"
                   key={`next-${nextProject.id}`}
-                  className={`${styles.cardPreview} ${styles.cardRight}`}
+                  className={styles.cardPreview}
                   onClick={() => goTo(index + 1, 1)}
                   initial={{ opacity: 0, x: 40, scale: 0.85 }}
                   animate={{ opacity: 0.45, x: 0, scale: 0.92 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   title={`Next: ${nextProject.title}`}
+                  aria-label={`Next project: ${nextProject.title}`}
                 >
                   <div className={styles.previewTop}>
                     <span className={styles.cardIndex}>{String(nextIndex + 1).padStart(2, '0')}</span>
                   </div>
                   <h4 className={styles.previewTitle}>{nextProject.title}</h4>
                   <p className={styles.previewDesc}>{nextProject.description}</p>
-                </motion.div>
+                </motion.button>
               )}
 
               <button

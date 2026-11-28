@@ -11,8 +11,8 @@ const Hero = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.hero-anim',
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: 'power3.out' }
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' }
       );
     }, heroRef);
 
@@ -38,7 +38,7 @@ const Hero = () => {
           </p>
 
           <p className={`${styles.description} hero-anim`}>
-            BCA Graduate (SGPA 8.71/10) specializing in full-stack engineering, scalable APIs,
+            BCA Graduate (CGPA 7.84/10) specializing in full-stack engineering, scalable APIs,
             and intelligent agentic systems. Passionate about crafting exceptional digital experiences.
           </p>
 
@@ -51,7 +51,7 @@ const Hero = () => {
             <a href="#projects" className={styles.primaryBtn}>
               Explore Projects <HiArrowRight />
             </a>
-            <a href="/Kuldeep MauryaCV.docx" download className={styles.secondaryBtn}>
+            <a href="/ITroleresume.docx" download="ITroleresume.docx" className={styles.secondaryBtn}>
               Download Resume <HiDownload />
             </a>
           </div>
@@ -60,7 +60,7 @@ const Hero = () => {
             <a href="https://github.com/Blad-of-despair" target="_blank" rel="noopener noreferrer" className={styles.socialIcon} aria-label="GitHub">
               <FaGithub />
             </a>
-            <a href="https://linkedin.com/in/kuldeep-maurya" target="_blank" rel="noopener noreferrer" className={styles.socialIcon} aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/kuldeep-maurya-38030b2aa" target="_blank" rel="noopener noreferrer" className={styles.socialIcon} aria-label="LinkedIn">
               <FaLinkedin />
             </a>
           </div>

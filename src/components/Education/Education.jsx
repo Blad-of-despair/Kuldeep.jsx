@@ -22,7 +22,7 @@ const Education = () => {
           ease: 'power3.out',
           scrollTrigger: {
             trigger: educationRef.current,
-            start: 'top 80%',
+            start: 'top 95%',
           },
         }
       );
